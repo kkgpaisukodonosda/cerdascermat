@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Festival PAI Sukodono 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Nunito', sans-serif; }
+    .quiz-option:hover { transform: scale(1.02); }
+    .quiz-option.selected { border-color: #10b981; background: #ecfdf5; }
+    .quiz-option.correct { border-color: #10b981; background: #d1fae5; }
+    .quiz-option.wrong { border-color: #ef4444; background: #fee2e2; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    .pulse { animation: pulse 0.5s ease-in-out; }
+    .timer-warning { animation: pulse 0.5s ease-in-out; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-gradient-to-b from-emerald-600 to-emerald-400">
+  <div id="app" class="h-full w-full overflow-auto flex flex-col">
+   <!-- HEADER FIXED -->
+   <div class="bg-white shadow-md sticky top-0 z-50 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <i data-lucide="book-open" class="w-8 h-8 text-emerald-600"></i>
+      <div>
+       <h1 id="app-title" class="font-bold text-emerald-700">Festival PAI 2026</h1>
+       <p class="text-xs text-gray-500">Kecamatan Sukodono</p>
+      </div>
+     </div>
+     <div class="flex gap-2">
+      <a href="https://kkgpaisukodonosda.github.io/media_informasikkgpaisukodono./index3.html" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-emerald-600 text-white rounded-lg text-sm font-semibold hover:bg-emerald-700 transition flex items-center gap-1"> <i data-lucide="home" class="w-4 h-4"></i> Beranda </a> <a href="https://bu-hena2a.my.canva.site/c8emzjcna1v2wjqt" target="_blank" rel="noopener noreferrer" class="px-3 py-2 bg-amber-500 text-white rounded-lg text-sm font-semibold hover:bg-amber-600 transition flex items-center gap-1"> <i data-lucide="hash" class="w-4 h-4"></i> Nomor Lomba </a>
+     </div>
+    </div>
+   </div><!-- CONTENT -->
+   <div class="flex-1 overflow-auto">
+    <!-- INPUT NAMA -->
+    <div id="page-input-nama" class="min-h-full flex flex-col items-center justify-center p-6 fade-in bg-gradient-to-b from-emerald-50 to-white">
+     <div class="text-center max-w-sm w-full bg-white rounded-3xl shadow-xl p-8">
+      <div class="w-20 h-20 mx-auto mb-4 bg-emerald-100 rounded-full flex items-center justify-center"><i data-lucide="user-check" class="w-10 h-10 text-emerald-600"></i>
+      </div>
+      <h2 class="text-2xl font-extrabold text-emerald-800 mb-2">Mulai Ujian</h2>
+      <p class="text-gray-600 text-sm mb-6">Masukkan nama Anda untuk memulai</p><input type="text" id="input-nama" placeholder="Nama Lengkap" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg font-semibold text-gray-700 mb-4 focus:border-emerald-600 focus:outline-none"> <button onclick="startInputNama()" class="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition mb-3">Lanjut ke Soal Latihan</button>
+     </div>
+    </div><!-- HOME -->
+    <div id="page-home" class="min-h-full flex flex-col items-center justify-center p-6 hidden fade-in bg-gradient-to-b from-emerald-50 to-white">
+     <div class="text-center max-w-sm w-full">
+      <div class="w-24 h-24 mx-auto mb-4 bg-emerald-600 rounded-full flex items-center justify-center shadow-lg"><i data-lucide="book-open" class="w-12 h-12 text-white"></i>
+      </div>
+      <h1 class="text-2xl font-extrabold text-emerald-800 mb-2">Selamat Datang</h1>
+      <p id="greeting-nama" class="text-emerald-600 font-semibold mb-6">-</p><button onclick="showPage('latihan')" class="w-full py-4 bg-emerald-600 text-white rounded-2xl font-bold text-lg mb-4 shadow-md hover:bg-emerald-700 transition flex items-center justify-center gap-2"> <i data-lucide="pencil" class="w-5 h-5"></i> Soal Latihan </button> <button onclick="showPasswordPrompt()" class="w-full py-4 bg-amber-500 text-white rounded-2xl font-bold text-lg shadow-md hover:bg-amber-600 transition flex items-center justify-center gap-2"> <i data-lucide="trophy" class="w-5 h-5"></i> Soal Utama </button>
+     </div>
+    </div><!-- PASSWORD MODAL -->
+    <div id="password-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50 p-4">
+     <div class="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">Password Soal Utama</h3><input type="password" id="password-input" placeholder="Masukkan password" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg font-semibold mb-4 focus:border-amber-500 focus:outline-none">
+      <div class="flex gap-2">
+       <button onclick="checkPassword()" class="flex-1 py-2 bg-amber-500 text-white rounded-lg font-bold hover:bg-amber-600 transition">Masuk</button> <button onclick="closePasswordPrompt()" class="flex-1 py-2 bg-gray-300 text-gray-700 rounded-lg font-bold hover:bg-gray-400 transition">Batal</button>
+      </div>
+     </div>
+    </div><!-- LATIHAN -->
+    <div id="page-latihan" class="min-h-full flex flex-col p-4 hidden fade-in bg-gradient-to-b from-emerald-50 to-white">
+     <div class="max-w-lg w-full mx-auto flex-1">
+      <div class="flex items-center justify-between mb-4">
+       <div class="flex items-center">
+        <button onclick="showPage('home')" class="p-2 rounded-full hover:bg-emerald-100"><i data-lucide="arrow-left" class="w-5 h-5 text-emerald-700"></i></button>
+        <h2 class="text-lg font-bold text-emerald-800 ml-2">Soal Latihan</h2>
+       </div><span id="latihan-progress" class="text-sm font-semibold text-emerald-600"></span>
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5" id="latihan-content"></div>
+     </div>
+    </div><!-- UTAMA -->
+    <div id="page-utama" class="min-h-full flex flex-col p-4 hidden fade-in bg-gradient-to-b from-emerald-50 to-white">
+     <div class="max-w-lg w-full mx-auto flex-1">
+      <div class="flex items-center justify-between mb-2">
+       <div class="flex items-center">
+        <button onclick="showPage('home')" class="p-2 rounded-full hover:bg-amber-100"><i data-lucide="arrow-left" class="w-5 h-5 text-amber-700"></i></button>
+        <h2 class="text-lg font-bold text-amber-700 ml-2">Soal Utama</h2>
+       </div><span id="utama-progress" class="text-sm font-semibold text-amber-600"></span>
+      </div>
+      <div id="timer-display" class="text-center font-bold text-lg text-amber-600 mb-3 timer-warning">
+       Waktu: 60:00
+      </div>
+      <div class="bg-white rounded-2xl shadow-md p-5" id="utama-content"></div>
+     </div>
+    </div><!-- RESULT -->
+    <div id="page-result" class="min-h-full flex flex-col items-center justify-center p-6 hidden fade-in bg-gradient-to-b from-emerald-50 to-white">
+     <div class="text-center max-w-2xl w-full">
+      <div class="bg-white rounded-3xl shadow-xl p-8 mb-6">
+       <div id="result-icon" class="w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center"></div>
+       <h2 id="result-title" class="text-2xl font-extrabold mb-2"></h2>
+       <p id="result-nama" class="text-lg text-gray-700 font-semibold mb-2">Nama: -</p>
+       <p id="result-score" class="text-xl text-gray-600 font-bold mb-2">Skor: -</p>
+       <p id="result-waktu" class="text-lg text-gray-600 mb-6">Waktu: -</p><button onclick="showPage('home')" class="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition mb-4">Kembali ke Menu</button>
+      </div><!-- LEADERBOARD -->
+      <div class="bg-white rounded-2xl shadow-lg p-6">
+       <h3 class="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5"></i> Leaderboard Tertinggi</h3>
+       <div id="leaderboard-list" class="space-y-2">
+        <!-- Diisi dinamis -->
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+const defaultConfig = {
+  app_title: 'Festival PAI Sukodono 2026',
+  timer_menit: '60',
+  background_color: '#059669',
+  surface_color: '#ffffff',
+  text_color: '#065f46',
+  primary_action_color: '#059669',
+  secondary_action_color: '#f59e0b'
+};
+
+let config = { ...defaultConfig };
+let allScores = [];
+let studentName = '';
+let currentQuiz = null;
+let currentIndex = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let timeRemaining = 0;
+let quizStartTime = null;
+
+// DATA HANDLER
+const dataHandler = {
+  onDataChanged(data) {
+    allScores = data.sort((a, b) => b.nilai - a.nilai);
+  }
+};
+
+// INITIALIZE SDKs
+(async () => {
+  await window.dataSdk.init(dataHandler);
+  
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (c) => {
+      config = { ...defaultConfig, ...c };
+      document.getElementById('app-title').textContent = config.app_title;
+      if (parseInt(config.timer_menit) > 0) {
+        timeRemaining = parseInt(config.timer_menit) * 60;
+      }
+    },
+    mapToCapabilities: (c) => ({
+      recolorables: [
+        { get: () => c.background_color || defaultConfig.background_color, set: v => { c.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => c.surface_color || defaultConfig.surface_color, set: v => { c.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => c.text_color || defaultConfig.text_color, set: v => { c.text_color = v; window.elementSdk.setConfig({ text_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: undefined,
+      fontSizeable: undefined
+    }),
+    mapToEditPanelValues: (c) => new Map([
+      ['app_title', c.app_title || defaultConfig.app_title],
+      ['timer_menit', c.timer_menit || defaultConfig.timer_menit]
+    ])
+  });
+})();
+
+// SOAL LATIHAN - Tingkat Kesulitan Mudah
+const soalLatihan = [
+  { q: "Rukun Iman ada berapa perkara?", options: ["4 perkara","5 perkara","6 perkara","7 perkara"], answer: 2 },
+  { q: "Surah pertama dalam Al-Qur'an adalah…", options: ["Surah Al-Baqarah","Surah Al-Fatihah","Surah Al-Ikhlas","Surah An-Nas"], answer: 1 },
+  { q: "Nabi Muhammad SAW lahir di kota…", options: ["Madinah","Makkah","Thaif","Yaman"], answer: 1 },
+  { q: "Shalat fardu dalam sehari ada berapa waktu?", options: ["3 waktu","4 waktu","5 waktu","6 waktu"], answer: 2 },
+  { q: "Kitab suci agama Islam adalah…", options: ["Taurat","Injil","Al-Qur'an","Zabur"], answer: 2 }
+];
+
+// SOAL UTAMA - Tingkat Kesulitan Sedang (50 Soal PAI Komprehensif)
+const soalUtama = [
+  { q: "Asmaul Husna adalah…", options: ["Nama-nama Allah yang baik","Doa untuk berdoa","Sifat manusia baik","Perbuatan baik manusia"], answer: 0 },
+  { q: "Iman kepada Rasul termasuk rukun iman yang ke…", options: ["1","2","3","4"], answer: 2 },
+  { q: "Nabi Adam adalah…", options: ["Nabi pertama","Manusia pertama","Nabi pertama dari manusia","Malaikat pertama"], answer: 2 },
+  { q: "Nabi Nuh AS mengajak kaumnya selama…", options: ["500 tahun","800 tahun","900 tahun","1000 tahun"], answer: 2 },
+  { q: "Surah Al-Kafirun mengajarkan…", options: ["Tauhid murni","Toleransi beragama","Kekuasaan Allah","Hukuman kafir"], answer: 1 },
+  { q: "Khulafaur Rasyidin adalah…", options: ["Sahabat Rasulullah","Empat khalifah pertama","Raja-raja Islam","Pemimpin Madinah"], answer: 1 },
+  { q: "Khalifah Abu Bakar Ash-Shiddiq dikenal karena…", options: ["Kekuatan militer","Keadilan ekonomi","Keteguhan iman","Kepandaian berpidato"], answer: 2 },
+  { q: "Nabi Ibrahim AS diuji dengan…", options: ["Perintah membangun Kaabah","Perintah menyembelih putranya","Pengusiran dari Makkah","Kehilangan istri"], answer: 1 },
+  { q: "Surah Al-Fil menceritakan tentang…", options: ["Pengajaran tentang hewan","Peristiwa Tahun Gajah","Hewan buruan","Pertarungan hewan"], answer: 1 },
+  { q: "Ar-Rahman dan Ar-Rahim menunjukkan sifat Allah yang…", options: ["Kuasa dan Kaya","Pengasih dan Penyayang","Tahu dan Melihat","Adil dan Bijaksana"], answer: 1 },
+  { q: "Urutan pertama dalam wudu adalah…", options: ["Berniat","Membasuh muka","Membasuh tangan","Berkumur-kumur"], answer: 0 },
+  { q: "Shalat Subuh terdiri dari…", options: ["2 rakaat","3 rakaat","4 rakaat","5 rakaat"], answer: 0 },
+  { q: "Shalat Ashar terdiri dari…", options: ["2 rakaat","3 rakaat","4 rakaat","5 rakaat"], answer: 2 },
+  { q: "Puasa Ramadhan hukumnya…", options: ["Sunah","Wajib untuk semua Muslim","Makruh","Mubah"], answer: 1 },
+  { q: "Zakat Fitrah dikeluarkan pada…", options: ["Awal Ramadhan","Akhir Ramadhan menjelang Lebaran","Tengah Ramadhan","Setiap hari"], answer: 1 },
+  { q: "Adab berpakaian dalam Islam adalah…", options: ["Meniru budaya Barat","Sopan, rapi, dan menutup aurat","Semua pakaian boleh","Bebas memilih warna"], answer: 1 },
+  { q: "Perilaku terpuji kepada orang tua adalah…", options: ["Membantah","Berbakti dan hormat","Mengabaikan","Menyamar-nyamarkan"], answer: 1 },
+  { q: "Surah Luqman mengajarkan tentang…", options: ["Kisah para nabi","Nasihat orang tua kepada anak","Hukum Pidana Islam","Aturan perdagangan"], answer: 1 },
+  { q: "Jujur termasuk akhlak yang…", options: ["Makruh","Terpuji","Haram","Diragukan"], answer: 1 },
+  { q: "Haji adalah rukun Islam yang ke…", options: ["2","3","4","5"], answer: 3 },
+  { q: "Pilar-pilar haji adalah…", options: ["3 pilar","4 pilar","5 pilar","6 pilar"], answer: 2 },
+  { q: "Ihram dalam ibadah haji adalah…", options: ["Pakaian khusus","Niat dan persiapan","Pembatalan nazar","Perbuatan dosa"], answer: 0 },
+  { q: "Tanwil ayat Al-Qur'an berarti…", options: ["Membaca dengan suara keras","Penafsiran dan penjelasan makna","Menghafal ayat","Mendengarkan bacaan"], answer: 1 },
+  { q: "Kitab Tafsir Al-Misbah ditulis oleh…", options: ["Muhammad Quraish Shihab","At-Thabari","Al-Zamaksyari","As-Suyuthi"], answer: 0 },
+  { q: "Harakat dalam bahasa Arab adalah…", options: ["Gerakan tubuh","Tanda baca untuk vokal","Jenis huruf","Panjang pendek bacaan"], answer: 1 },
+  { q: "Tanwin fathah menghasilkan bunyi…", options: ["-an","-in","-un","-en"], answer: 0 },
+  { q: "Tasydid berarti huruf dibaca…", options: ["Panjang","Dobel/tebal","Pendek","Pelan"], answer: 1 },
+  { q: "Hukum tajweed yang mengharamkan adalah…", options: ["Idhhar","Ikhfak","Iqlab","Idgham"], answer: 1 },
+  { q: "Mukhayyarah artinya dalam tajweed adalah…", options: ["Dibolehkan","Dilarang","Pilihan antara dua cara","Harus dilakukan"], answer: 2 },
+  { q: "Nabi Yunus AS berdoa dari dalam…", options: ["Kapal","Perut ikan paus","Gua","Penjara"], answer: 1 },
+  { q: "Mukjizat Nabi Muhammad SAW yang utama adalah…", options: ["Pedang super tajam","Al-Qur'an Al-Karim","Kerajaan besar","Harta yang melimpah"], answer: 1 },
+  { q: "Sahabat yang terkenal dengan ijtihad adalah…", options: ["Abu Bakar","Umar bin Khattab","Ali bin Abi Thalib","Abdullah ibn Mas'ud"], answer: 1 },
+  { q: "Sahabat bernama Abu Hurairah terkenal karena…", options: ["Keberanian di perang","Banyak meriwayatkan hadis","Kekayaan yang besar","Kepemimpinan Negara"], answer: 1 },
+  { q: "Sunnah Nabi adalah…", options: ["Perintah keras","Tradisi dan contoh dari Nabi","Larangan mutlak","Hanya untuk Sahabat"], answer: 1 },
+  { q: "Hadis Qudsi adalah hadis yang…", options: ["Diriwayatkan banyak orang","Berasal dari Allah SWT melalui Nabi","Tentang kehidupan sehari-hari","Bersumber dari Sahabat"], answer: 1 },
+  { q: "Hari Kiamat dalam Al-Qur'an disebut juga…", options: ["Yaumul Akhir","Yaumud Din","Yaumul Qiyamah","Semua benar"], answer: 3 },
+  { q: "Iman kepada Qada dan Qadar berarti menerima…", options: ["Takdir dari Allah","Membabi buta tanpa usaha","Kemalasan","Hanya berdoa"], answer: 0 },
+  { q: "Bilangan 19 dalam Al-Qur'an merupakan…", options: ["Jumlah surah","Bilangan keberuntungan","Jumlah Malaikat Penjaga Neraka","Nomor ayat penting"], answer: 2 },
+  { q: "Surah An-Nasr menunjukkan tanda-tanda…", options: ["Kiamat","Kemenangan dan pertolongan Allah","Musibah","Hukuman kafir"], answer: 1 },
+  { q: "Adab makan dalam Islam mencakup…", options: ["Makan dengan tangan kiri","Berdo'a sebelum dan sesudah makan","Makan dengan cepat","Memilih makanan termahal"], answer: 1 },
+  { q: "Isim Allah yang berarti Maha Pengasih adalah…", options: ["Ar-Rahman","Ar-Rahim","Al-Aziiz","Al-Khabir"], answer: 0 },
+  { q: "Doa yang dibaca sebelum tidur adalah…", options: ["Doa sebelum makan","Ayat Kursi dan doa tidur","Doa pagi","Doa sholat"], answer: 1 },
+  { q: "Zina termasuk dosa yang…", options: ["Kecil","Besar/Kabair","Sedang","Diragukan"], answer: 1 },
+  { q: "Minum minuman keras (khomar) dalam Islam adalah…", options: ["Makruh","Boleh dalam jumlah sedikit","Haram","Dianjurkan"], answer: 2 },
+  { q: "Ghibah (mengumpat) orang lain termasuk…", options: ["Perbuatan terpuji","Perbuatan dosa besar","Perbuatan biasa","Diragukan hukumnya"], answer: 1 },
+  { q: "Syahadah pertama dalam Syahadat adalah…", options: ["Ashhadu anna Muhammadan Rasulullah","Ashhadu an la ilaha illallah","Allahu akbar","Subhanallah"], answer: 1 },
+  { q: "Syahadah kedua dalam Syahadat adalah…", options: ["Ashhadu anna Muhammadan Rasulullah","Ashhadu an la ilaha illallah","Allahu akbar","Wa ashhadu anna Muhammad abduhu wa rasuluh"], answer: 0 }
+];
+
+function startInputNama() {
+  const nama = document.getElementById('input-nama').value.trim();
+  if (!nama) {
+    alert('Silakan masukkan nama terlebih dahulu');
+    return;
+  }
+  studentName = nama;
+  document.getElementById('greeting-nama').textContent = `Halo, ${studentName}!`;
+  showPage('home');
+}
+
+function showPage(page) {
+  document.querySelectorAll('#app > div > div').forEach(d => {
+    if (d.id && d.id.startsWith('page-')) d.classList.add('hidden');
+  });
+  const el = document.getElementById('page-' + page);
+  if (el) {
+    el.classList.remove('hidden');
+    el.classList.add('fade-in');
+  }
+  if (page === 'latihan') startQuiz(soalLatihan, 'latihan');
+  if (page === 'utama') { startQuiz(soalUtama, 'utama'); startTimer(); }
+  lucide.createIcons();
+}
+
+function showPasswordPrompt() {
+  document.getElementById('password-modal').classList.remove('hidden');
+  document.getElementById('password-input').value = '';
+  document.getElementById('password-input').focus();
+}
+
+function closePasswordPrompt() {
+  document.getElementById('password-modal').classList.add('hidden');
+}
+
+function checkPassword() {
+  const pw = document.getElementById('password-input').value;
+  if (pw === '7358') {
+    closePasswordPrompt();
+    showPage('utama');
+  } else {
+    alert('Password salah!');
+    document.getElementById('password-input').value = '';
+  }
+}
+
+function startQuiz(questions, type) {
+  stopTimer();
+  currentQuiz = { questions, type };
+  currentIndex = 0;
+  score = 0;
+  answered = false;
+  if (type === 'utama') quizStartTime = new Date();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const { questions, type } = currentQuiz;
+  const container = document.getElementById(type + '-content');
+  const progress = document.getElementById(type + '-progress');
+  const q = questions[currentIndex];
+  progress.textContent = `${currentIndex + 1}/${questions.length}`;
+  answered = false;
+
+  container.innerHTML = `
+    <p class="text-sm font-semibold text-gray-400 mb-1">Soal ${currentIndex + 1}</p>
+    <p class="text-lg font-bold text-gray-800 mb-5">${q.q}</p>
+    <div class="space-y-3" id="options-container">
+      ${q.options.map((opt, i) => `
+        <button onclick="selectAnswer(${i})" id="opt-${i}" class="quiz-option w-full text-left p-4 border-2 border-gray-200 rounded-xl font-semibold text-gray-700 transition">
+          <span class="inline-block w-7 h-7 rounded-full bg-gray-100 text-center text-sm leading-7 mr-2 font-bold">${String.fromCharCode(65+i)}</span>
+          ${opt}
+        </button>
+      `).join('')}
+    </div>
+    <div id="feedback" class="mt-4 hidden"></div>
+    <button id="next-btn" onclick="nextQuestion()" class="mt-5 w-full py-3 bg-emerald-600 text-white rounded-xl font-bold hidden hover:bg-emerald-700 transition">
+      ${currentIndex < questions.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil'}
+    </button>
+  `;
+  lucide.createIcons();
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = currentQuiz.questions[currentIndex];
+  const correct = q.answer;
+
+  document.getElementById('opt-' + idx).classList.add(idx === correct ? 'correct' : 'wrong');
+  if (idx !== correct) document.getElementById('opt-' + correct).classList.add('correct');
+  if (idx === correct) score++;
+
+  const fb = document.getElementById('feedback');
+  fb.classList.remove('hidden');
+  fb.innerHTML = idx === correct
+    ? '<p class="text-emerald-600 font-bold">✓ Benar! Hebat!</p>'
+    : `<p class="text-red-500 font-bold">✗ Salah. Jawaban: ${q.options[correct]}</p>`;
+
+  document.getElementById('next-btn').classList.remove('hidden');
+}
+
+function nextQuestion() {
+  currentIndex++;
+  if (currentIndex >= currentQuiz.questions.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function startTimer() {
+  timeRemaining = parseInt(config.timer_menit || '60') * 60;
+  timerInterval = setInterval(() => {
+    timeRemaining--;
+    updateTimer();
+    if (timeRemaining <= 0) {
+      stopTimer();
+      showResult();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimer() {
+  const mins = Math.floor(timeRemaining / 60);
+  const secs = timeRemaining % 60;
+  const display = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  const timerEl = document.getElementById('timer-display');
+  if (timerEl) {
+    timerEl.textContent = `Waktu: ${display}`;
+    if (timeRemaining <= 300) timerEl.classList.add('timer-warning');
+  }
+}
+
+async function showResult() {
+  stopTimer();
+  const total = currentQuiz.questions.length;
+  const pct = Math.round((score / total) * 100);
+  const now = new Date();
+  const duration = quizStartTime ? Math.floor((now - quizStartTime) / 1000) : 0;
+  const durationMins = Math.floor(duration / 60);
+  const durationSecs = duration % 60;
+
+  // Simpan ke Data SDK
+  const result = await window.dataSdk.create({
+    nama: studentName,
+    nilai: score,
+    waktu_mulai: quizStartTime ? quizStartTime.toISOString() : new Date().toISOString(),
+    waktu_selesai: now.toISOString(),
+    durasi_menit: durationMins,
+    jenis_soal: currentQuiz.type === 'latihan' ? 'Latihan' : 'Utama'
+  });
+
+  showPage('result');
+  const icon = document.getElementById('result-icon');
+  const title = document.getElementById('result-title');
+  const scoreEl = document.getElementById('result-score');
+  const namaEl = document.getElementById('result-nama');
+  const waktuEl = document.getElementById('result-waktu');
+
+  if (pct >= 80) {
+    icon.className = 'w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center bg-emerald-100';
+    icon.innerHTML = '<i data-lucide="award" class="w-10 h-10 text-emerald-600"></i>';
+    title.textContent = 'Luar Biasa! 🎉';
+    title.className = 'text-2xl font-extrabold mb-2 text-emerald-700';
+  } else if (pct >= 50) {
+    icon.className = 'w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center bg-amber-100';
+    icon.innerHTML = '<i data-lucide="star" class="w-10 h-10 text-amber-500"></i>';
+    title.textContent = 'Bagus! 👍';
+    title.className = 'text-2xl font-extrabold mb-2 text-amber-600';
+  } else {
+    icon.className = 'w-20 h-20 mx-auto mb-4 rounded-full flex items-center justify-center bg-red-100';
+    icon.innerHTML = '<i data-lucide="refresh-cw" class="w-10 h-10 text-red-500"></i>';
+    title.textContent = 'Coba Lagi! 💪';
+    title.className = 'text-2xl font-extrabold mb-2 text-red-500';
+  }
+
+  namaEl.textContent = `Nama: ${studentName}`;
+  scoreEl.textContent = `Skor: ${score}/${total} (${pct}%)`;
+  waktuEl.textContent = `Waktu: ${durationMins}m ${durationSecs}s`;
+
+  // Update leaderboard
+  updateLeaderboard();
+  lucide.createIcons();
+}
+
+function updateLeaderboard() {
+  const list = document.getElementById('leaderboard-list');
+  if (!list || allScores.length === 0) return;
+  
+  const top10 = allScores.slice(0, 10);
+  list.innerHTML = top10.map((item, idx) => `
+    <div class="flex items-center justify-between p-3 rounded-lg ${idx < 3 ? 'bg-amber-50' : 'bg-gray-50'}">
+      <div>
+        <span class="font-bold text-lg mr-3 ${idx === 0 ? 'text-amber-600' : idx === 1 ? 'text-gray-500' : idx === 2 ? 'text-amber-700' : 'text-gray-400'}">#${idx + 1}</span>
+        <span class="font-semibold text-gray-800">${item.nama}</span>
+      </div>
+      <div class="text-right">
+        <span class="font-bold text-emerald-600 block">${item.nilai}</span>
+        <span class="text-xs text-gray-500">${item.jenis_soal}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f9732f0266c09c2',t:'MTc3ODM5NzgxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
